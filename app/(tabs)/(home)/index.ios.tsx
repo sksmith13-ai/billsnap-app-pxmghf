@@ -3,15 +3,16 @@ import {
   View,
   Text,
   Animated,
-  ScrollView,
   StyleSheet,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Camera, ArrowRight } from 'lucide-react-native';
+import { Camera, ArrowRight, ShieldCheck } from 'lucide-react-native';
 import { COLORS } from '@/constants/Colors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { useAuth } from '@/contexts/AuthContext';
+
+const TAB_BAR_HEIGHT = 80;
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -60,51 +61,48 @@ export default function HomeScreen() {
     { icon: '💰', label: 'Save Money' },
   ];
 
+  const bottomPadding = insets.bottom + TAB_BAR_HEIGHT;
+
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
+      {/* Background gradient tint */}
       <View style={styles.bgGradient} pointerEvents="none" />
 
-      <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 120 }]}
-        showsVerticalScrollIndicator={false}
+      {/* TOP: Logo row */}
+      <Animated.View
+        style={[
+          styles.logoRow,
+          { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
+        ]}
       >
-        <Animated.View
-          style={[
-            styles.logoRow,
-            { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
-          ]}
-        >
-          <View style={styles.logoIconWrap}>
-            <Camera size={20} color={COLORS.accent} strokeWidth={2.5} />
-          </View>
-          <Text style={styles.wordmark}>BillSnap</Text>
-        </Animated.View>
+        <View style={styles.logoIconWrap}>
+          <Camera size={20} color={COLORS.accent} strokeWidth={2.5} />
+        </View>
+        <Text style={styles.wordmark}>BillSnap</Text>
+      </Animated.View>
 
-        <Animated.View
-          style={[
-            styles.hero,
-            { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
-          ]}
-        >
-          <Text style={styles.headline}>Take a picture{'\n'}of your bill.</Text>
-          <Text style={styles.subtitle}>
-            We'll tell you where you're wasting money.
+      {/* MIDDLE: Hero text — centered vertically */}
+      <Animated.View
+        style={[
+          styles.hero,
+          { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
+        ]}
+      >
+        <Text style={styles.headline}>Take a picture{'\n'}of your bill.</Text>
+        <Text style={styles.subtitle}>
+          We'll tell you where you're wasting money.
+        </Text>
+        <View style={styles.privacyRow}>
+          <ShieldCheck size={13} color={COLORS.textTertiary} strokeWidth={2} />
+          <Text style={styles.privacyText}>
+            We scan your bill to find savings — then delete the photo. We never sell your data.
           </Text>
-        </Animated.View>
+        </View>
+      </Animated.View>
 
-        <Animated.View style={{ transform: [{ scale: ctaScale }] }}>
-          <AnimatedPressable onPress={handleScanPress} style={styles.ctaButton}>
-            <Camera size={22} color="#FFFFFF" strokeWidth={2} />
-            <Text style={styles.ctaText}>Scan a bill</Text>
-          </AnimatedPressable>
-        </Animated.View>
-
-        <Animated.View style={{ opacity: fadeAnim }}>
-          <Text style={styles.noAccountText}>
-            No account needed to scan your first bill
-          </Text>
-        </Animated.View>
-
+      {/* BOTTOM: CTA + pills */}
+      <View style={[styles.bottomSection, { paddingBottom: bottomPadding }]}>
+        {/* Feature pills */}
         <Animated.View style={[styles.pillsRow, { opacity: fadeAnim }]}>
           {pills.map((pill, i) => (
             <View key={i} style={styles.pill}>
@@ -114,6 +112,22 @@ export default function HomeScreen() {
           ))}
         </Animated.View>
 
+        {/* CTA button */}
+        <Animated.View style={[styles.ctaWrap, { transform: [{ scale: ctaScale }] }]}>
+          <AnimatedPressable onPress={handleScanPress} style={styles.ctaButton}>
+            <Camera size={22} color="#FFFFFF" strokeWidth={2} />
+            <Text style={styles.ctaText}>Scan a bill</Text>
+          </AnimatedPressable>
+        </Animated.View>
+
+        {/* No account text */}
+        <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
+          <Text style={styles.noAccountText}>
+            No account needed to scan your first bill
+          </Text>
+        </Animated.View>
+
+        {/* History link if signed in */}
         {user && (
           <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
             <AnimatedPressable onPress={handleHistoryPress} style={styles.historyLink}>
@@ -122,7 +136,7 @@ export default function HomeScreen() {
             </AnimatedPressable>
           </Animated.View>
         )}
-      </ScrollView>
+      </View>
     </View>
   );
 }
@@ -131,22 +145,18 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+    justifyContent: 'space-between',
   },
   bgGradient: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: COLORS.background,
   },
-  content: {
-    paddingHorizontal: 24,
-    paddingTop: 32,
-    alignItems: 'center',
-  },
   logoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 56,
-    alignSelf: 'flex-start',
+    paddingHorizontal: 24,
+    paddingTop: 24,
   },
   logoIconWrap: {
     width: 36,
@@ -164,16 +174,17 @@ const styles = StyleSheet.create({
     letterSpacing: -0.3,
   },
   hero: {
-    alignSelf: 'stretch',
-    marginBottom: 40,
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
   },
   headline: {
-    fontSize: 38,
+    fontSize: 34,
     fontWeight: '700',
     color: COLORS.primary,
     fontFamily: 'DMSans-Bold',
     letterSpacing: -0.8,
-    lineHeight: 46,
+    lineHeight: 42,
     marginBottom: 12,
   },
   subtitle: {
@@ -181,38 +192,28 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     fontFamily: 'DMSans-Regular',
     lineHeight: 26,
+    marginBottom: 16,
   },
-  ctaButton: {
+  privacyRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    backgroundColor: COLORS.primary,
-    paddingVertical: 18,
-    paddingHorizontal: 40,
-    borderRadius: 16,
-    marginBottom: 12,
-    boxShadow: '0 4px 20px rgba(27, 43, 75, 0.25)',
+    gap: 4,
+    maxWidth: 320,
   },
-  ctaText: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    fontFamily: 'DMSans-Bold',
-    letterSpacing: -0.2,
-  },
-  noAccountText: {
-    fontSize: 13,
+  privacyText: {
+    fontSize: 12,
     color: COLORS.textTertiary,
     fontFamily: 'DMSans-Regular',
-    marginBottom: 48,
-    textAlign: 'center',
+    flex: 1,
+  },
+  bottomSection: {
+    paddingHorizontal: 24,
+    gap: 12,
+    paddingTop: 8,
   },
   pillsRow: {
     flexDirection: 'row',
     gap: 10,
-    marginBottom: 32,
-    alignSelf: 'stretch',
     justifyContent: 'center',
   },
   pill: {
@@ -235,6 +236,33 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.text,
     fontFamily: 'DMSans-Medium',
+  },
+  ctaWrap: {
+    alignSelf: 'stretch',
+  },
+  ctaButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    backgroundColor: COLORS.primary,
+    paddingVertical: 18,
+    borderRadius: 16,
+    alignSelf: 'stretch',
+    boxShadow: '0 4px 20px rgba(27, 43, 75, 0.25)',
+  },
+  ctaText: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    fontFamily: 'DMSans-Bold',
+    letterSpacing: -0.2,
+  },
+  noAccountText: {
+    fontSize: 13,
+    color: COLORS.textTertiary,
+    fontFamily: 'DMSans-Regular',
+    textAlign: 'center',
   },
   historyLink: {
     flexDirection: 'row',
