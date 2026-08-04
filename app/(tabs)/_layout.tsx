@@ -17,6 +17,12 @@ const TABS: TabBarItem[] = [
     icon: 'history',
     label: 'History',
   },
+  {
+    name: 'profile',
+    route: '/(tabs)/profile',
+    icon: 'person',
+    label: 'Profile',
+  },
 ];
 
 export default function TabLayout() {
@@ -30,6 +36,7 @@ export default function TabLayout() {
       >
         <Tabs.Screen name="(home)" />
         <Tabs.Screen name="history" />
+        <Tabs.Screen name="profile" />
       </Tabs>
     </View>
   );
