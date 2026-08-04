@@ -22,8 +22,6 @@ function resolveImageSource(source: string | number | ImageSourcePropType | unde
 
 const LOGO_URI = 'https://i.imgur.com/S48kZDo.png';
 
-const TAB_BAR_HEIGHT = 80;
-
 export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -71,43 +69,33 @@ export default function HomeScreen() {
     { icon: '💰', label: 'Save Money' },
   ];
 
-  const bottomPadding = insets.bottom + TAB_BAR_HEIGHT;
+  const bottomPaddingValue = insets.bottom + 90;
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      {/* Background gradient tint */}
-      <View style={styles.bgGradient} pointerEvents="none" />
-
-      {/* Decorative backdrop logo */}
+      {/* Backdrop logo */}
       <Image
-        source={{ uri: 'https://i.imgur.com/S48kZDo.png' }}
+        source={{ uri: LOGO_URI }}
         style={styles.backdropLogo}
         resizeMode="contain"
         pointerEvents="none"
       />
 
-      {/* TOP: Logo row */}
-      <Animated.View
-        style={[
-          styles.logoRow,
-          { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
-        ]}
-      >
-        <Image source={resolveImageSource(LOGO_URI)} style={styles.logoImage} resizeMode="contain" />
-        <Text style={styles.wordmark}>BillSnap</Text>
+      {/* TOP section — logo row */}
+      <Animated.View style={[styles.topSection, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
+        <View style={styles.logoRow}>
+          <Image source={resolveImageSource(LOGO_URI)} style={styles.logoImage} resizeMode="contain" />
+          <Text style={styles.wordmark}>BillSnap</Text>
+        </View>
       </Animated.View>
 
-      {/* MIDDLE: Hero text — centered vertically */}
-      <Animated.View
-        style={[
-          styles.hero,
-          { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
-        ]}
-      >
+      {/* MIDDLE section — hero text, grows to fill remaining space */}
+      <Animated.View style={[styles.middleSection, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
         <Text style={styles.headline}>Take a picture{'\n'}of your bill.</Text>
         <Text style={styles.subtitle}>
           We'll analyze your bills, tell you where your money is really going, and let you know where there's potential to save.
         </Text>
+        {/* Privacy row */}
         <View style={styles.privacyRow}>
           <ShieldCheck size={13} color={COLORS.textTertiary} strokeWidth={2} />
           <Text style={styles.privacyText}>
@@ -116,8 +104,8 @@ export default function HomeScreen() {
         </View>
       </Animated.View>
 
-      {/* BOTTOM: CTA + pills */}
-      <View style={[styles.bottomSection, { paddingBottom: bottomPadding }]}>
+      {/* BOTTOM section — pills + CTA + footer, pinned to bottom */}
+      <View style={[styles.bottomSection, { paddingBottom: bottomPaddingValue }]}>
         {/* Feature pills */}
         <Animated.View style={[styles.pillsRow, { opacity: fadeAnim }]}>
           {pills.map((pill, i) => (
@@ -129,21 +117,17 @@ export default function HomeScreen() {
         </Animated.View>
 
         {/* CTA button */}
-        <Animated.View style={[styles.ctaWrap, { transform: [{ scale: ctaScale }] }]}>
+        <Animated.View style={[{ transform: [{ scale: ctaScale }] }, styles.ctaWrap]}>
           <AnimatedPressable onPress={handleScanPress} style={styles.ctaButton}>
             <Camera size={22} color="#FFFFFF" strokeWidth={2} />
             <Text style={styles.ctaText}>Scan a bill</Text>
           </AnimatedPressable>
         </Animated.View>
 
-        {/* No account text */}
         <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
-          <Text style={styles.noAccountText}>
-            No account needed to scan your first bill
-          </Text>
+          <Text style={styles.noAccountText}>No account needed to scan your first bill</Text>
         </Animated.View>
 
-        {/* History link if signed in */}
         {user && (
           <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
             <AnimatedPressable onPress={handleHistoryPress} style={styles.historyLink}>
@@ -163,10 +147,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
     justifyContent: 'space-between',
   },
-  bgGradient: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: COLORS.background,
-  },
   backdropLogo: {
     ...StyleSheet.absoluteFillObject,
     width: '100%',
@@ -174,12 +154,14 @@ const styles = StyleSheet.create({
     opacity: 0.06,
     transform: [{ scale: 1.1 }],
   },
+  topSection: {
+    paddingHorizontal: 24,
+    paddingTop: 16,
+  },
   logoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    paddingHorizontal: 24,
-    paddingTop: 24,
   },
   logoImage: {
     width: 48,
@@ -192,10 +174,11 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Bold',
     letterSpacing: -0.3,
   },
-  hero: {
+  middleSection: {
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
+    gap: 12,
   },
   headline: {
     fontSize: 34,
@@ -204,35 +187,33 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Bold',
     letterSpacing: -0.8,
     lineHeight: 42,
-    marginBottom: 12,
   },
   subtitle: {
     fontSize: 17,
     color: COLORS.textSecondary,
     fontFamily: 'DMSans-Regular',
     lineHeight: 26,
-    marginBottom: 16,
   },
   privacyRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    maxWidth: 320,
+    alignItems: 'flex-start',
+    gap: 6,
+    marginTop: 4,
   },
   privacyText: {
+    flex: 1,
     fontSize: 12,
     color: COLORS.textTertiary,
     fontFamily: 'DMSans-Regular',
-    flex: 1,
+    lineHeight: 17,
   },
   bottomSection: {
     paddingHorizontal: 24,
     gap: 12,
-    paddingTop: 8,
   },
   pillsRow: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 8,
     justifyContent: 'center',
   },
   pill: {
@@ -245,11 +226,8 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 1,
     borderColor: COLORS.border,
-    boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
   },
-  pillIcon: {
-    fontSize: 14,
-  },
+  pillIcon: { fontSize: 14 },
   pillLabel: {
     fontSize: 13,
     fontWeight: '600',
@@ -267,7 +245,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingVertical: 18,
     borderRadius: 16,
-    alignSelf: 'stretch',
     boxShadow: '0 4px 20px rgba(27, 43, 75, 0.25)',
   },
   ctaText: {
