@@ -78,6 +78,14 @@ export default function HomeScreen() {
       {/* Background gradient tint */}
       <View style={styles.bgGradient} pointerEvents="none" />
 
+      {/* Decorative backdrop logo */}
+      <Image
+        source={{ uri: 'https://i.imgur.com/S48kZDo.png' }}
+        style={styles.backdropLogo}
+        resizeMode="contain"
+        pointerEvents="none"
+      />
+
       {/* TOP: Logo row */}
       <Animated.View
         style={[
@@ -158,6 +166,13 @@ const styles = StyleSheet.create({
   bgGradient: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: COLORS.background,
+  },
+  backdropLogo: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+    opacity: 0.06,
+    transform: [{ scale: 1.1 }],
   },
   logoRow: {
     flexDirection: 'row',
