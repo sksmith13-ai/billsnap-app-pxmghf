@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Camera, ArrowRight } from 'lucide-react-native';
+import { Camera, ArrowRight, ShieldCheck } from 'lucide-react-native';
 import { COLORS } from '@/constants/Colors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { useAuth } from '@/contexts/AuthContext';
@@ -103,10 +103,16 @@ export default function HomeScreen() {
           </AnimatedPressable>
         </Animated.View>
 
-        <Animated.View style={{ opacity: fadeAnim }}>
+        <Animated.View style={{ opacity: fadeAnim, alignItems: 'center' }}>
           <Text style={styles.noAccountText}>
             No account needed to scan your first bill
           </Text>
+          <View style={styles.privacyRow}>
+            <ShieldCheck size={13} color={COLORS.textTertiary} strokeWidth={2} />
+            <Text style={styles.privacyText}>
+              We scan your bill to find savings — then delete the photo. We never sell your data.
+            </Text>
+          </View>
         </Animated.View>
 
         {/* Feature pills */}
@@ -217,8 +223,22 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: COLORS.textTertiary,
     fontFamily: 'DMSans-Regular',
-    marginBottom: 48,
+    marginBottom: 8,
     textAlign: 'center',
+  },
+  privacyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    maxWidth: 300,
+    marginBottom: 48,
+  },
+  privacyText: {
+    fontSize: 12,
+    color: COLORS.textTertiary,
+    fontFamily: 'DMSans-Regular',
+    textAlign: 'center',
+    flex: 1,
   },
   pillsRow: {
     flexDirection: 'row',

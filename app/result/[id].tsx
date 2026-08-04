@@ -62,10 +62,10 @@ function tagBg(tag: string): string {
 
 function tagLabel(tag: string): string {
   switch (tag) {
-    case 'high': return 'High';
-    case 'fee': return 'Fee';
+    case 'high': return 'Worth asking about';
+    case 'fee': return 'Optional fee';
     case 'new_charge': return 'New charge';
-    default: return 'Normal';
+    default: return 'Standard';
   }
 }
 
@@ -143,7 +143,12 @@ function LineItemRow({ item, index }: { item: LineItem; index: number }) {
         </View>
         {expanded && item.explanation && (
           <View style={styles.lineItemExplanation}>
-            <Text style={styles.lineItemExplanationText}>{item.explanation}</Text>
+            <Text style={styles.lineItemExplanationText}>
+              {(item.tag === 'high' || item.tag === 'fee') && (
+                <Text style={styles.lineItemExplanationPrefix}>{'Worth asking about — '}</Text>
+              )}
+              {item.explanation}
+            </Text>
           </View>
         )}
       </AnimatedPressable>
@@ -281,12 +286,15 @@ export default function ResultScreen() {
       >
         {/* Hero card */}
         <View style={styles.heroCard}>
-          <Text style={styles.heroLabel}>You may be overpaying</Text>
+          <Text style={styles.heroLabel}>Estimated potential savings</Text>
           {overpayDisplay ? (
             <Text style={styles.heroAmount}>{overpayDisplay}</Text>
           ) : (
             <Text style={styles.heroAmountSmall}>Analysis complete</Text>
           )}
+          <Text style={styles.heroDisclaimer}>
+            Based on typical rates in your area — not a guarantee. Confirm with your provider.
+          </Text>
           <View style={styles.heroMeta}>
             <Text style={styles.heroProvider}>{providerName}</Text>
             <View style={styles.heroBillTypeBadge}>
@@ -341,6 +349,13 @@ export default function ResultScreen() {
             <Share2 size={18} color={COLORS.primary} strokeWidth={2} />
             <Text style={styles.shareButtonText}>Share this result</Text>
           </AnimatedPressable>
+        </View>
+
+        {/* Footer disclaimer */}
+        <View style={styles.footerDisclaimer}>
+          <Text style={styles.footerDisclaimerText}>
+            Explain My Bill provides informational estimates only. It is not financial, legal, or medical advice. Always confirm charges directly with your provider before taking action.
+          </Text>
         </View>
 
         {/* Save prompt if not signed in */}
@@ -409,6 +424,12 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Medium',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
+  },
+  heroDisclaimer: {
+    fontSize: 11,
+    color: 'rgba(255,255,255,0.6)',
+    fontFamily: 'DMSans-Regular',
+    lineHeight: 16,
   },
   heroAmount: {
     fontSize: 40,
@@ -527,6 +548,13 @@ const styles = StyleSheet.create({
     fontFamily: 'DMSans-Regular',
     lineHeight: 20,
   },
+  lineItemExplanationPrefix: {
+    fontSize: 14,
+    color: COLORS.textSecondary,
+    fontFamily: 'DMSans-Regular',
+    fontStyle: 'italic',
+    lineHeight: 20,
+  },
   actionCard: {
     borderLeftWidth: 3,
     borderLeftColor: COLORS.accent,
@@ -610,6 +638,17 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#FFFFFF',
     fontFamily: 'DMSans-Bold',
+  },
+  footerDisclaimer: {
+    paddingHorizontal: 24,
+    paddingBottom: 8,
+  },
+  footerDisclaimerText: {
+    fontSize: 12,
+    color: COLORS.textTertiary,
+    fontFamily: 'DMSans-Regular',
+    lineHeight: 18,
+    textAlign: 'center',
   },
   skeletonHero: {
     margin: 16,
