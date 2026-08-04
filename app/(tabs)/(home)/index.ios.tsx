@@ -69,6 +69,9 @@ export default function HomeScreen() {
       <View style={styles.bgGradient} pointerEvents="none" />
 
       {/* TOP: Logo row */}
+      {/* TODO: Replace logoIconWrap + wordmark with <Image source={{ uri: 'DIRECT_IMAGE_URL' }} style={styles.logoImage} resizeMode="contain" />
+          once a direct image URL is available. The Canva share link (https://canva.link/34l72yhnn8lffjc)
+          requires login and returns 403 — upload the logo to imgur.com and share the direct .png/.jpg link. */}
       <Animated.View
         style={[
           styles.logoRow,
