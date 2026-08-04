@@ -16,6 +16,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { SubscriptionProvider } from '@/contexts/SubscriptionContext';
 import {
   useFonts,
   DMSans_400Regular,
@@ -99,28 +100,34 @@ export default function RootLayout() {
       >
         <SafeAreaProvider>
           <AuthProvider>
-            <GestureHandlerRootView style={{ flex: 1 }}>
-              <Stack>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen
-                  name="camera"
-                  options={{ headerShown: false, presentation: 'fullScreenModal' }}
-                />
-                <Stack.Screen
-                  name="processing"
-                  options={{ headerShown: false }}
-                />
-                <Stack.Screen
-                  name="result/[id]"
-                  options={{ headerShown: false }}
-                />
-                <Stack.Screen
-                  name="auth"
-                  options={{ headerShown: false, presentation: 'modal' }}
-                />
-              </Stack>
-              <SystemBars style="auto" />
-            </GestureHandlerRootView>
+            <SubscriptionProvider>
+              <GestureHandlerRootView style={{ flex: 1 }}>
+                <Stack>
+                  <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                  <Stack.Screen
+                    name="camera"
+                    options={{ headerShown: false, presentation: 'fullScreenModal' }}
+                  />
+                  <Stack.Screen
+                    name="processing"
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="result/[id]"
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="auth"
+                    options={{ headerShown: false, presentation: 'modal' }}
+                  />
+                  <Stack.Screen
+                    name="paywall"
+                    options={{ headerShown: false, presentation: 'modal' }}
+                  />
+                </Stack>
+                <SystemBars style="auto" />
+              </GestureHandlerRootView>
+            </SubscriptionProvider>
           </AuthProvider>
         </SafeAreaProvider>
       </ThemeProvider>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Tabs, usePathname } from 'expo-router';
+import { Tabs } from 'expo-router';
 import FloatingTabBar from '@/components/FloatingTabBar';
 import type { TabBarItem } from '@/components/FloatingTabBar';
 
@@ -26,8 +26,6 @@ const TABS: TabBarItem[] = [
 ];
 
 export default function TabLayout() {
-  const pathname = usePathname();
-
   return (
     <View style={{ flex: 1 }}>
       <Tabs

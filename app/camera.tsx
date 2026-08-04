@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Camera, Image as ImageIcon, X, Lock, ShieldCheck } from 'lucide-react-native';
+import { Camera, Image as ImageIcon, X, Lock, ShieldCheck, Zap } from 'lucide-react-native';
 import { COLORS } from '@/constants/Colors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/utils/api';
@@ -70,6 +70,12 @@ export default function CameraScreen() {
     console.log('[Camera] Rate limit modal: Sign in pressed');
     setShowRateLimitModal(false);
     router.push('/auth');
+  };
+
+  const handleRateLimitUpgradePro = () => {
+    console.log('[Camera] Rate limit modal: Upgrade to Pro pressed');
+    setShowRateLimitModal(false);
+    router.push('/paywall');
   };
 
   const handleRateLimitDismiss = () => {
@@ -229,8 +235,12 @@ export default function CameraScreen() {
             </View>
             <Text style={styles.modalTitle}>Free scans used up</Text>
             <Text style={styles.modalSubtitle}>
-              You've used your 2 free scans. Create a free account to keep scanning — your bill history will be saved too.
+              You've used your 2 free scans. Upgrade to Pro for unlimited scans, or create a free account to keep scanning.
             </Text>
+            <AnimatedPressable onPress={handleRateLimitUpgradePro} style={styles.modalProButton}>
+              <Zap size={18} color="#FFFFFF" strokeWidth={2} />
+              <Text style={styles.modalProButtonText}>Upgrade to Pro</Text>
+            </AnimatedPressable>
             <AnimatedPressable onPress={handleRateLimitCreateAccount} style={styles.modalPrimaryButton}>
               <Text style={styles.modalPrimaryButtonText}>Create free account</Text>
             </AnimatedPressable>
@@ -612,6 +622,24 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 4,
   },
+  modalProButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: COLORS.accent,
+    paddingVertical: 14,
+    paddingHorizontal: 32,
+    borderRadius: 14,
+    alignSelf: 'stretch',
+    marginTop: 4,
+  },
+  modalProButtonText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    fontFamily: 'DMSans-Bold',
+  },
   modalPrimaryButton: {
     backgroundColor: COLORS.primary,
     paddingVertical: 14,
@@ -619,7 +647,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignSelf: 'stretch',
     alignItems: 'center',
-    marginTop: 4,
   },
   modalPrimaryButtonText: {
     fontSize: 16,

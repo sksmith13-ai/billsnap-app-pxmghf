@@ -14,10 +14,11 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { User, Camera, Lock, LogOut, AlertCircle } from 'lucide-react-native';
+import { User, Camera, Lock, LogOut, AlertCircle, Zap, ChevronRight } from 'lucide-react-native';
 import { COLORS } from '@/constants/Colors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { useAuth } from '@/contexts/AuthContext';
+import { useSubscription } from '@/contexts/SubscriptionContext';
 import { supabase } from '@/utils/supabase';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -105,6 +106,7 @@ export default function ProfileScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user, signOut } = useAuth();
+  const { isSubscribed } = useSubscription();
 
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profileLoading, setProfileLoading] = useState(true);
@@ -294,6 +296,13 @@ export default function ProfileScreen() {
     }
   };
 
+  // ── go pro ─────────────────────────────────────────────────────────────
+
+  const handleGoPro = () => {
+    console.log('[Profile] Go Pro pressed');
+    router.push('/paywall');
+  };
+
   // ── sign out ────────────────────────────────────────────────────────────
 
   const handleSignOut = async () => {
@@ -466,6 +475,23 @@ export default function ProfileScreen() {
             </View>
           </View>
 
+          {!isSubscribed && (
+            <>
+              <View style={styles.divider} />
+              {/* Go Pro row */}
+              <AnimatedPressable onPress={handleGoPro} style={styles.accountRow}>
+                <View style={[styles.accountRowIcon, styles.accountRowIconPro]}>
+                  <Zap size={16} color={COLORS.accent} strokeWidth={2} />
+                </View>
+                <View style={styles.accountRowContent}>
+                  <Text style={styles.goProText}>Go Pro</Text>
+                  <Text style={styles.accountRowLabel}>Unlock unlimited scans</Text>
+                </View>
+                <ChevronRight size={16} color={COLORS.accent} strokeWidth={2} />
+              </AnimatedPressable>
+            </>
+          )}
+
           <View style={styles.divider} />
 
           {/* Sign out row */}
@@ -628,6 +654,15 @@ const styles = StyleSheet.create({
   },
   accountRowIconDanger: {
     backgroundColor: 'rgba(239,68,68,0.08)',
+  },
+  accountRowIconPro: {
+    backgroundColor: COLORS.accentMuted,
+  },
+  goProText: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: COLORS.accent,
+    fontFamily: 'DMSans-Bold',
   },
   accountRowContent: {
     flex: 1,
