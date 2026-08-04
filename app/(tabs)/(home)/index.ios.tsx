@@ -106,7 +106,7 @@ export default function HomeScreen() {
       >
         <Text style={styles.headline}>Take a picture{'\n'}of your bill.</Text>
         <Text style={styles.subtitle}>
-          We'll tell you where you're wasting money.
+          We'll analyze your bills, tell you where your money is really going, and let you know where there's potential to save.
         </Text>
         <View style={styles.privacyRow}>
           <ShieldCheck size={13} color={COLORS.textTertiary} strokeWidth={2} />
