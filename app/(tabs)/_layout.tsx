@@ -1,15 +1,36 @@
 import React from 'react';
-import { Stack } from 'expo-router';
+import { View } from 'react-native';
+import { Tabs, usePathname } from 'expo-router';
+import FloatingTabBar from '@/components/FloatingTabBar';
+import type { TabBarItem } from '@/components/FloatingTabBar';
+
+const TABS: TabBarItem[] = [
+  {
+    name: '(home)',
+    route: '/(tabs)/(home)',
+    icon: 'camera-alt',
+    label: 'Scan',
+  },
+  {
+    name: 'history',
+    route: '/(tabs)/history',
+    icon: 'history',
+    label: 'History',
+  },
+];
 
 export default function TabLayout() {
+  const pathname = usePathname();
+
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: 'none',
-      }}
-    >
-      <Stack.Screen key="home" name="(home)" />
-    </Stack>
+    <View style={{ flex: 1 }}>
+      <Tabs
+        screenOptions={{ headerShown: false }}
+        tabBar={() => <FloatingTabBar tabs={TABS} />}
+      >
+        <Tabs.Screen name="(home)" />
+        <Tabs.Screen name="history" />
+      </Tabs>
+    </View>
   );
 }

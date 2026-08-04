@@ -1,15 +1,17 @@
 import React from 'react';
-import { Stack } from 'expo-router';
+import { NativeTabs, Label, Icon } from 'expo-router/unstable-native-tabs';
 
 export default function TabLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: 'none',
-      }}
-    >
-      <Stack.Screen key="home" name="(home)" />
-    </Stack>
+    <NativeTabs>
+      <NativeTabs.Trigger name="(home)">
+        <Icon sf="camera" />
+        <Label>Scan</Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="history">
+        <Icon sf="clock" />
+        <Label>History</Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
