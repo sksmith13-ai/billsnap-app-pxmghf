@@ -2,8 +2,10 @@ import React, { useRef, useEffect } from 'react';
 import {
   View,
   Text,
+  Image,
   Animated,
   StyleSheet,
+  ImageSourcePropType,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +13,14 @@ import { Camera, ArrowRight, ShieldCheck } from 'lucide-react-native';
 import { COLORS } from '@/constants/Colors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { useAuth } from '@/contexts/AuthContext';
+
+function resolveImageSource(source: string | number | ImageSourcePropType | undefined): ImageSourcePropType {
+  if (!source) return { uri: '' };
+  if (typeof source === 'string') return { uri: source };
+  return source as ImageSourcePropType;
+}
+
+const LOGO_URI = 'https://i.imgur.com/S48kZDo.png';
 
 const TAB_BAR_HEIGHT = 80;
 
@@ -69,18 +79,13 @@ export default function HomeScreen() {
       <View style={styles.bgGradient} pointerEvents="none" />
 
       {/* TOP: Logo row */}
-      {/* TODO: Replace logoIconWrap + wordmark with <Image source={{ uri: 'DIRECT_IMAGE_URL' }} style={styles.logoImage} resizeMode="contain" />
-          once a direct image URL is available. The Canva share link (https://canva.link/34l72yhnn8lffjc)
-          requires login and returns 403 — upload the logo to imgur.com and share the direct .png/.jpg link. */}
       <Animated.View
         style={[
           styles.logoRow,
           { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
         ]}
       >
-        <View style={styles.logoIconWrap}>
-          <Camera size={20} color={COLORS.accent} strokeWidth={2.5} />
-        </View>
+        <Image source={resolveImageSource(LOGO_URI)} style={styles.logoImage} resizeMode="contain" />
         <Text style={styles.wordmark}>BillSnap</Text>
       </Animated.View>
 
@@ -161,13 +166,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingTop: 24,
   },
-  logoIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: COLORS.accentMuted,
-    alignItems: 'center',
-    justifyContent: 'center',
+  logoImage: {
+    width: 48,
+    height: 48,
   },
   wordmark: {
     fontSize: 22,
