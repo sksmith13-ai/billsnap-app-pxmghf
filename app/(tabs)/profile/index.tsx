@@ -9,12 +9,14 @@ import {
   ActivityIndicator,
   Image,
   ImageSourcePropType,
+  Alert,
+  Linking,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
-import { User, Camera, Lock, LogOut, AlertCircle, Zap, ChevronRight } from 'lucide-react-native';
+import { User, Camera, Lock, LogOut, AlertCircle, Zap, ChevronRight, Trash2 } from 'lucide-react-native';
 import { COLORS } from '@/constants/Colors';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { useAuth } from '@/contexts/AuthContext';
@@ -311,6 +313,23 @@ export default function ProfileScreen() {
     router.replace('/(tabs)/(home)');
   };
 
+  // ── delete account ──────────────────────────────────────────────────────
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      'Delete Account',
+      'To permanently delete your account and all associated data, please contact our support team. This action cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Contact Support',
+          style: 'destructive',
+          onPress: () => Linking.openURL('mailto:support@billsnap.app?subject=Account%20Deletion%20Request'),
+        },
+      ]
+    );
+  };
+
   // ── unauthenticated state ───────────────────────────────────────────────
 
   const handleGoToAuth = () => {
@@ -503,6 +522,19 @@ export default function ProfileScreen() {
               <Text style={styles.signOutText}>Sign out</Text>
             </View>
           </AnimatedPressable>
+
+          <View style={styles.divider} />
+
+          {/* Delete account row */}
+          <AnimatedPressable onPress={handleDeleteAccount} style={styles.accountRow}>
+            <View style={[styles.accountRowIcon, styles.accountRowIconDanger]}>
+              <Trash2 size={16} color={COLORS.danger} strokeWidth={2} />
+            </View>
+            <View style={styles.accountRowContent}>
+              <Text style={styles.deleteAccountText}>Delete account</Text>
+              <Text style={styles.accountRowLabel}>Permanently remove your data</Text>
+            </View>
+          </AnimatedPressable>
         </View>
       </ScrollView>
     </View>
@@ -680,6 +712,12 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   signOutText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: COLORS.danger,
+    fontFamily: 'DMSans-SemiBold',
+  },
+  deleteAccountText: {
     fontSize: 15,
     fontWeight: '600',
     color: COLORS.danger,

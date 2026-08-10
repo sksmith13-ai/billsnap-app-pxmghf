@@ -16,7 +16,9 @@
       "bundleIdentifier": "com.placeholder.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSPhotoLibraryUsageDescription": "BillSnap needs access to your photo library so you can upload a photo of your bill for analysis."
+        "NSPhotoLibraryUsageDescription": "BillSnap needs access to your photo library so you can upload a photo of your bill for analysis.",
+        "NSCameraUsageDescription": "BillSnap uses your camera to capture photos of your bills for analysis.",
+        "NSPhotoLibraryAddUsageDescription": "BillSnap saves your avatar photo to your photo library."
       }
     },
     "android": {
