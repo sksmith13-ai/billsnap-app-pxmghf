@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "BillSnap",
-    "slug": "billsnap",
+    "slug": "billsnap-app-pxmghf",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.png",
@@ -13,7 +13,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.placeholder.app",
+      "bundleIdentifier": "com.billsnap.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSPhotoLibraryUsageDescription": "BillSnap needs access to your photo library so you can upload a photo of your bill for analysis.",
@@ -26,7 +26,7 @@
         "foregroundImage": "./assets/images/app-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.placeholder.app",
+      "package": "com.billsanp.myapp",
       "permissions": [
         "READ_MEDIA_IMAGES",
         "CAMERA"

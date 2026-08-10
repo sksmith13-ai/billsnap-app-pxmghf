@@ -417,6 +417,15 @@ export default function PaywallScreen() {
                 <Text style={styles.legalText}>
                   Preview mode — purchases available in the mobile app
                 </Text>
+                <View style={styles.legalLinks}>
+                  <TouchableOpacity onPress={() => Linking.openURL("https://billsnap.app/terms")}>
+                    <Text style={styles.legalLink}>Terms of Service</Text>
+                  </TouchableOpacity>
+                  <Text style={styles.legalLinkSeparator}> · </Text>
+                  <TouchableOpacity onPress={() => Linking.openURL("https://billsnap.app/privacy")}>
+                    <Text style={styles.legalLink}>Privacy Policy</Text>
+                  </TouchableOpacity>
+                </View>
               </>
             ) : (
               <>
@@ -462,6 +471,15 @@ export default function PaywallScreen() {
                   Subscription automatically renews unless canceled at least 24 hours
                   before the end of the current period.
                 </Text>
+                <View style={styles.legalLinks}>
+                  <TouchableOpacity onPress={() => Linking.openURL("https://billsnap.app/terms")}>
+                    <Text style={styles.legalLink}>Terms of Service</Text>
+                  </TouchableOpacity>
+                  <Text style={styles.legalLinkSeparator}> · </Text>
+                  <TouchableOpacity onPress={() => Linking.openURL("https://billsnap.app/privacy")}>
+                    <Text style={styles.legalLink}>Privacy Policy</Text>
+                  </TouchableOpacity>
+                </View>
               </>
             )}
           </View>
@@ -770,6 +788,20 @@ const styles = StyleSheet.create({
     color: "rgba(255, 255, 255, 0.6)",
     textAlign: "center",
     lineHeight: 16,
+  },
+  legalLinks: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  legalLink: {
+    fontSize: 11,
+    color: "rgba(255, 255, 255, 0.85)",
+    textDecorationLine: "underline",
+  },
+  legalLinkSeparator: {
+    fontSize: 11,
+    color: "rgba(255, 255, 255, 0.6)",
   },
 
   // Web mock purchase dialog (View-based, since Alert.alert with multiple buttons fails on web)
