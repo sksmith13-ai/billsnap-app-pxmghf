@@ -25,7 +25,9 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.placeholder.app",
-      "permissions": ["READ_MEDIA_IMAGES"]
+      "permissions": [
+        "READ_MEDIA_IMAGES"
+      ]
     },
     "web": {
       "favicon": "./assets/images/newly.png",
