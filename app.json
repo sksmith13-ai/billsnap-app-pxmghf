@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "BillSnap",
-    "slug": "billsnap-app-pxmghf",
+    "slug": "billsnap",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.png",
